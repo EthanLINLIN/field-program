@@ -1,72 +1,74 @@
-# Field Program：面部情绪识别与 ESP32 控制（Windows）
+# Field Program: Facial Emotion Recognition and ESP32 Control (Windows)
 
-**简体中文** | [English](README_en.md)
+**English** | [简体中文](README_zh.md)
 
-本项目通过本地摄像头采集画面，使用 YuNet 检测人脸、FERPlus 模型识别情绪，并在网页上显示识别结果。ESP32 控制器通过串口执行固定的泵和雾化器预设流程。**在当前测试阶段，硬件流程由人工触发，尚未根据情绪识别结果自动选择动作。EEG 波形目前为仿真展示，系统已预留真实 EEG 设备数据接入的扩展接口，具体设备对接与功能集成有待后续开发。**
+This project captures video from a local camera, detects faces with YuNet, recognizes emotions with the FERPlus model, and shows the results on a web page. The ESP32 controller runs a fixed preset sequence of pumps and atomizers over a serial connection. **At the current testing stage, the hardware sequence is started manually and does not yet choose actions based on the recognized emotion. The EEG waveform is a simulation. An extension interface is reserved for data from real EEG devices; device support and integration are still to be developed.**
 
-## 准备
+The installer and the application interface are currently in Chinese only. This guide gives the original Chinese labels with English translations.
 
-- 64 位 Windows 10 或 Windows 11（Intel/AMD 处理器）和摄像头。
-- 如需硬件控制：带小键盘的键盘、能传输数据的 USB 线，以及已烧录本项目固件的 ESP32 控制板。不接控制板也可以使用识别和展示页面。
+## Requirements
 
-无需安装 Python；模型已包含在安装包中，安装和运行不需要联网。
+- 64-bit Windows 10 or Windows 11 (Intel/AMD processor) and a camera.
+- For hardware control: a keyboard with a numeric keypad, a USB cable that supports data transfer, and an ESP32 board already flashed with this project's firmware. The recognition and display pages also work without the board.
 
-## 安装
+You do not need Python. The models are included in the installer, and no internet connection is needed to install or run the program.
 
-1. 在[发布页](https://github.com/EthanLINLIN/field-program/releases/tag/v1.0.1)下载 `EmotionDemo_Setup.exe`。可用同页的 `SHA256SUMS.txt` 核对文件。
-2. 双击运行，在权限提示中点“是”，按提示完成安装。安装程序会同时安装 Visual C++ 运行库和 ESP32 控制板的 CH340 USB 驱动。
-3. 如果出现“Windows 已保护你的电脑”，请先确认文件来自本仓库的发布页，再点“更多信息”→“仍要运行”。安装包没有数字签名。
+## Installation
 
-## 启动
+1. Download `EmotionDemo_Setup.exe` from the [release page](https://github.com/EthanLINLIN/field-program/releases/tag/v1.0.1). You can check the file against `SHA256SUMS.txt` on the same page.
+2. Double-click it, choose **Yes** at the permission prompt, and follow the steps. The installer also installs the Visual C++ runtime and the CH340 USB driver for the ESP32 board.
+3. If "Windows protected your PC" appears, first make sure the file came from this repository's release page, then choose **More info** → **Run anyway**. The installer is not digitally signed.
 
-1. 如需硬件控制，用 USB 线连接 ESP32 控制板。
-2. 双击桌面的“面部情绪识别系统”，会出现控制窗口，并自动打开识别页面和展示页面。
-3. 首次使用时，在浏览器的摄像头提示中点“允许”。
+## Starting the Program
 
-页面没有自动打开时，可手动访问：
+1. For hardware control, connect the ESP32 board with a USB cable.
+2. Double-click **面部情绪识别系统** (Facial Emotion Recognition System) on the desktop. A control window appears, and the recognition and display pages open automatically.
+3. On first use, choose **Allow** when the browser asks for camera access.
 
-- 识别页：<http://127.0.0.1:5050/>
-- 展示页：<http://127.0.0.1:8080/Text_F/opening_ui_eeg_motion.html>
+If the pages do not open automatically, visit:
 
-## 按键
+- Recognition page: <http://127.0.0.1:5050/>
+- Display page: <http://127.0.0.1:8080/Text_F/opening_ui_eeg_motion.html>
 
-识别页面（先用鼠标点一下该页面）：
+## Keys
 
-| 按键 | 操作 |
+Recognition page (click the page first):
+
+| Key | Action |
 | --- | --- |
-| `1` | 开始识别 |
-| `4` | 重置，换下一个人时使用 |
-| `Q` | 显示或隐藏调试信息 |
+| `1` | Start recognition |
+| `4` | Reset for the next person |
+| `Q` | Show or hide debug information |
 
-水泵和雾化（使用小键盘，任何窗口下都有效）：
+Pumps and atomizers (numeric keypad; works in any window):
 
-| 按键 | 操作 |
+| Key | Action |
 | --- | --- |
-| 小键盘 `2` | 开始或继续 |
-| 小键盘 `5` | 暂停并关闭全部输出 |
-| 小键盘 `8` | 从头重新运行 |
+| Numpad `2` | Start or resume |
+| Numpad `5` | Pause and turn off all outputs |
+| Numpad `8` | Restart from the beginning |
 
-识别和硬件流程需要分别启动。按小键盘 `2` 后先等待 5 秒，再执行固定时序。
+Recognition and the hardware sequence are started separately. After you press numpad `2`, the program waits 5 seconds before running the fixed sequence.
 
-## 硬件安全
+## Hardware Safety
 
-- 启动后硬件流程处于暂停状态，按小键盘 `2` 才会开始。如果小键盘监听不可用，程序会保持暂停、关闭全部输出，并在控制窗口提示；请退出后重新打开。首次连接时请守在设备旁，并确保可以随时断开设备总电源。
-- 2026 年 12 月 22 日之前下载的安装包，在小键盘监听失败时可能自动启动硬件，请重新下载安装。
-- 如果水泵或雾化一直不停，按一次控制板上的重置按钮（EN 或 RST）；仍不停止时立即断开总电源。
-- 使用结束后，先点控制窗口的“退出系统”，再断开总电源。
+- The hardware sequence is paused at startup and begins only when you press numpad `2`. If the keypad listener is unavailable, the program stays paused, turns off all outputs, and shows a message in the control window; exit and reopen the program. Stay next to the equipment the first time you connect it, and make sure you can cut the main power at any time.
+- Installers downloaded before December 22, 2026 may start the hardware automatically if the keypad listener fails. Please download and install the program again.
+- If a pump or atomizer does not stop, press the reset button (EN or RST) on the board once. If it still does not stop, cut the main power immediately.
+- When you finish, click **退出系统** (Exit) in the control window before cutting the main power.
 
-## 常见问题
+## Troubleshooting
 
-- **提示端口 5050 或 8080 被占用**：关闭占用端口的程序后重试。
-- **一直显示“等待连接控制板”**：重新插拔 USB，或换一根能传数据的 USB 线，并关闭其他串口监视器。
-- **查看日志**：在控制窗口点“查看日志”，位置为 `%LOCALAPPDATA%\EmotionDemo\logs`。
+- **A message says port 5050 or 8080 is in use:** close the program using that port and try again.
+- **The status stays at "等待连接控制板" (Waiting for the board):** reconnect the USB cable or try another one that supports data transfer, and close any other serial monitors.
+- **Viewing logs:** click **查看日志** (View logs) in the control window. Logs are stored in `%LOCALAPPDATA%\EmotionDemo\logs`.
 
-## 卸载
+## Uninstalling
 
-在“设置 → 应用”中卸载“面部情绪识别系统”，日志和人像截图会一并删除。Visual C++ 运行库和 USB 驱动会保留。
+Uninstall **面部情绪识别系统** from **Settings → Apps**. Logs and portrait captures are deleted as well. The Visual C++ runtime and the USB driver remain installed.
 
-## 隐私与许可证
+## Privacy and License
 
-识别在本机进行，服务只监听本机地址。识别时产生的人像截图和日志保存在 `%LOCALAPPDATA%\EmotionDemo`，发送日志或文件给他人前请先检查。
+Recognition runs on your computer, and the services listen only on the local address. Portrait captures and logs created during recognition are stored in `%LOCALAPPDATA%\EmotionDemo`. Check them before sending logs or files to anyone.
 
-项目自有代码及五项自有视频、图片素材采用 MIT 许可证，见 [LICENSE](LICENSE)。第三方模型和依赖适用各自许可证；安装包内置的 FERPlus 模型上游标注尚有冲突，详情见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。各组件的许可证原文随程序安装在安装目录的 `licenses` 文件夹中。
+The project's own code and five original video and image assets are released under the MIT License; see [LICENSE](LICENSE). Third-party models and dependencies are covered by their own licenses. The upstream license labels for the included FERPlus model conflict; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) (in Chinese). The original license texts for each component are installed in the `licenses` folder of the installation directory.
