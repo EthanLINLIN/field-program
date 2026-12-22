@@ -1,5 +1,7 @@
 # Field Program：面部情绪识别与 ESP32 控制
 
+**简体中文** | [English](README_en.md)
+
 Field Program 是一个用于交互展示和开发实验的项目：它通过摄像头进行面部情绪识别，在本地网页呈现结果，并通过 ESP32 控制预设的实体装置效果。
 
 ## 快速开始
