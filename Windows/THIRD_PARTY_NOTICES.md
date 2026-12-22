@@ -13,6 +13,6 @@
 
 ## 软件依赖和项目许可
 
-安装包内含程序运行所需的依赖，包括 Python、Flask、NumPy、OpenCV、ONNX Runtime、pyserial 和 pywin32，并附带 Visual C++ 运行库安装程序和 CH340 USB 驱动。各依赖和传递依赖适用各自许可证，其版权及二进制分发条款仍需单独核查。
+安装包内含程序运行所需的依赖，包括 Python、Flask、NumPy、OpenCV、ONNX Runtime、pyserial 和 pywin32，并附带 Visual C++ 运行库安装程序和 CH340 USB 驱动。各依赖和传递依赖适用各自许可证，已收集的许可证原文位于安装目录的 `licenses` 文件夹；二进制分发条款仍需单独核查。
 
 项目自有代码及上述五项自有素材采用根目录的 MIT 许可证，版权主体为 Yichen Lin。该许可证不取代第三方模型和依赖各自的许可证。
